@@ -2241,3 +2241,40 @@ a, button, input, select, textarea, label, [role="button"], [role="tab"] {
 
     .foot .foot__bottom { flex-direction: column; gap: 0.25rem; padding-top: 1.1rem; font-family: var(--font-body); font-size: 0.76rem; letter-spacing: 0; line-height: 1.45; }
 }
+
+/* ---------- Pie en computadora: columnas balanceadas y contacto en tarjeta ---------- */
+@media (min-width: 769px) {
+    .foot .foot__grid { align-items: start; gap: 2rem clamp(2rem, 4vw, 3.5rem); padding-block: clamp(3rem, 5vw, 4rem) 2.6rem; }
+    .foot .brand__mark { font-size: 1.55rem; }
+    .foot .foot__about { max-width: 34ch; margin-top: 1rem; font-size: 0.94rem; line-height: 1.6; }
+    .foot .foot__h { margin-bottom: 1rem; color: var(--bone-soft); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; }
+    .foot .foot__links:not(.foot__contact) { gap: 0.75rem; }
+    .foot .foot__links:not(.foot__contact) a { color: var(--bone-soft); font-size: 0.95rem; }
+    .foot .foot__links:not(.foot__contact) a:hover { color: var(--amber); }
+
+    /* Contacto: lista sobria con etiqueta y dato */
+    .foot .foot__contact { display: grid; gap: 0.95rem; }
+    .foot .foot__contact a { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0.12rem 0.85rem; align-items: center; align-content: center; width: fit-content; min-height: 0; padding: 0; color: var(--bone); font-size: 0.95rem; font-weight: 600; line-height: 1.2; }
+    .foot .foot__contact a::before { grid-column: 2; grid-row: 1; color: var(--bone-dim); font-size: 0.74rem; font-weight: 500; line-height: 1.2; }
+    .foot .foot__contact a[href^="mailto"]::before { content: "Correo"; }
+    .foot .foot__contact a[href*="wa.me"]::before { content: "WhatsApp"; }
+    .foot .foot__contact svg { grid-column: 1; grid-row: 1 / span 2; box-sizing: border-box; width: 38px; height: 38px; padding: 10px; border: 1px solid var(--rule-hard); border-radius: 50%; color: var(--bone-soft); transition: border-color var(--fast), color var(--fast); }
+    .foot .foot__contact a:hover { color: var(--amber); }
+    .foot .foot__contact a:hover svg { border-color: var(--amber); color: var(--amber); }
+
+    .foot .foot__bottom { padding-block: 1.3rem; font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0; }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+    .foot .foot__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .foot .foot__grid > :first-child { order: 0; }
+    .foot .foot__grid > :nth-child(3) { order: 1; }
+    .foot .foot__grid > :nth-child(2), .foot .foot__grid > :nth-child(4) { order: 2; }
+    .foot .foot__grid > :nth-child(2) .foot__links { grid-template-columns: repeat(2, max-content); column-gap: 2rem; }
+}
+@media (min-width: 1101px) {
+    .foot .foot__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 1.25fr); }
+    .foot .foot__grid > :nth-child(2) { order: 1; }
+    .foot .foot__grid > :nth-child(4) { order: 2; }
+    .foot .foot__grid > :nth-child(3) { order: 3; }
+    .foot .foot__grid > :nth-child(2) .foot__links { grid-template-columns: repeat(2, max-content); column-gap: 2.2rem; }
+}
